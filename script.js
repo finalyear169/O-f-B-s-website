@@ -154,3 +154,49 @@ document.querySelectorAll("button[data-language]").forEach((button) => {
 const savedLanguage = localStorage.getItem("ofbs-language");
 applyLanguage(savedLanguage === "de" ? "de" : "en");
 
+document.documentElement.classList.add("js");
+
+document.querySelectorAll(".track-card").forEach((card, index) => {
+  if (!card.hasAttribute("data-reveal")) {
+    card.setAttribute("data-reveal", "up");
+  }
+  card.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+});
+
+const revealElements = document.querySelectorAll("[data-reveal]");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+  );
+
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add("is-revealed"));
+}
+
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const pointerScene = document.querySelector("[data-pointer-scene]");
+
+if (pointerScene && !motionQuery.matches) {
+  pointerScene.addEventListener("pointermove", (event) => {
+    const bounds = pointerScene.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    pointerScene.style.setProperty("--pointer-x", `${x * 12}px`);
+    pointerScene.style.setProperty("--pointer-y", `${y * 12}px`);
+  });
+
+  pointerScene.addEventListener("pointerleave", () => {
+    pointerScene.style.setProperty("--pointer-x", "0px");
+    pointerScene.style.setProperty("--pointer-y", "0px");
+  });
+}
+
