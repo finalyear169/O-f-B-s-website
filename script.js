@@ -166,20 +166,32 @@ document.querySelectorAll(".track-card").forEach((card, index) => {
 if (page === "music") {
   const musicPlayers = document.querySelectorAll(".track-card iframe");
 
-  window.addEventListener("pagehide", () => {
+  const stopMusic = () => {
     musicPlayers.forEach((player) => {
-      player.dataset.originalSrc = player.src;
+      if (!player.dataset.originalSrc) {
+        player.dataset.originalSrc = player.src;
+      }
       player.src = "about:blank";
     });
-  });
+  };
 
-  window.addEventListener("pageshow", () => {
+  const resumeMusic = () => {
     musicPlayers.forEach((player) => {
       if (player.dataset.originalSrc) {
         player.src = player.dataset.originalSrc;
         delete player.dataset.originalSrc;
       }
     });
+  };
+
+  window.addEventListener("pagehide", stopMusic);
+  window.addEventListener("pageshow", resumeMusic);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopMusic();
+    } else {
+      resumeMusic();
+    }
   });
 }
 
