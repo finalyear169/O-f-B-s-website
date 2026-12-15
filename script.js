@@ -163,6 +163,26 @@ document.querySelectorAll(".track-card").forEach((card, index) => {
   card.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
 });
 
+if (page === "music") {
+  const musicPlayers = document.querySelectorAll(".track-card iframe");
+
+  window.addEventListener("pagehide", () => {
+    musicPlayers.forEach((player) => {
+      player.dataset.originalSrc = player.src;
+      player.src = "about:blank";
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    musicPlayers.forEach((player) => {
+      if (player.dataset.originalSrc) {
+        player.src = player.dataset.originalSrc;
+        delete player.dataset.originalSrc;
+      }
+    });
+  });
+}
+
 const revealElements = document.querySelectorAll("[data-reveal]");
 
 if ("IntersectionObserver" in window) {
