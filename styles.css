@@ -331,7 +331,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .contact-hero {
   isolation: isolate;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 .contact-hero::before,
 .contact-hero::after {
