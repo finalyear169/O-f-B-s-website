@@ -219,6 +219,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .track-card { min-width: 0; padding: 14px; border: 1px solid var(--line); background: #1a1a17; }
 .track-card h2 { margin: 0 0 12px; color: var(--yellow); font: 500 .64rem var(--mono); letter-spacing: .08em; }
 .track-card iframe { display: block; width: 100%; height: 300px; border: 0; }
+.track-link { display: flex; min-height: 300px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); color: var(--paper); font: 500 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: border-color .35s ease, color .35s ease; }
+.track-link:hover { border-color: var(--yellow); color: var(--yellow); }
 
 .contact-hero { position: relative; padding-top: 95px; padding-bottom: 65px; }
 .contact-hero h1 { font-size: clamp(4rem, 9vw, 9rem); margin-top: 58px; }
