@@ -39,6 +39,8 @@ const translations = {
     soundsHeading: "CHECK OUT MY SOUNDS.",
     soundsLink: "Go to the music page",
     musicLibraryHeading: "MY MUSIC",
+    musicProfileIntro: "Listen to the current releases on SoundCloud.",
+    musicProfileLink: "Open O.f.B.s on SoundCloud",
     contactHeading: 'LET\'S MAKE<br><span class="highlight-text">SOMETHING</span><br>HAPPEN.',
     contactEmailLabel: "EMAIL",
   },
@@ -82,6 +84,8 @@ const translations = {
     soundsHeading: "HÖR DIR MEINE SOUNDS AN.",
     soundsLink: "Zur Musikseite",
     musicLibraryHeading: "MEINE MUSIK",
+    musicProfileIntro: "Hör dir die aktuellen Veröffentlichungen auf SoundCloud an.",
+    musicProfileLink: "O.f.B.s auf SoundCloud öffnen",
     contactHeading: 'LASST UNS<br><span class="highlight-text">ETWAS</span><br>ENTSTEHEN.',
     contactEmailLabel: "E-MAIL",
   },
@@ -155,45 +159,6 @@ const savedLanguage = localStorage.getItem("ofbs-language");
 applyLanguage(savedLanguage === "de" ? "de" : "en");
 
 document.documentElement.classList.add("js");
-
-document.querySelectorAll(".track-card").forEach((card, index) => {
-  if (!card.hasAttribute("data-reveal")) {
-    card.setAttribute("data-reveal", "up");
-  }
-  card.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
-});
-
-if (page === "music") {
-  const musicPlayers = document.querySelectorAll(".track-card iframe");
-
-  const stopMusic = () => {
-    musicPlayers.forEach((player) => {
-      if (!player.dataset.originalSrc) {
-        player.dataset.originalSrc = player.src;
-      }
-      player.src = "about:blank";
-    });
-  };
-
-  const resumeMusic = () => {
-    musicPlayers.forEach((player) => {
-      if (player.dataset.originalSrc) {
-        player.src = player.dataset.originalSrc;
-        delete player.dataset.originalSrc;
-      }
-    });
-  };
-
-  window.addEventListener("pagehide", stopMusic);
-  window.addEventListener("pageshow", resumeMusic);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stopMusic();
-    } else {
-      resumeMusic();
-    }
-  });
-}
 
 const revealElements = document.querySelectorAll("[data-reveal]");
 
